@@ -140,7 +140,152 @@
     @media(min-width:620px){.shell{padding:24px 22px 50px}.hero{padding:32px 30px;min-height:250px}.plan{padding:21px 20px}.plans{gap:15px}.feature-list li{font-size:12px}.plan-desc{font-size:12px}.modal-backdrop{align-items:center}}
     @media(max-width:370px){.shell{padding-inline:11px}.plans{gap:8px}.plan{padding:13px 11px;border-radius:19px}.plan-name{font-size:19px}.price{font-size:18px}.plan-desc{font-size:10px}.feature-list li{font-size:10px}.closing{padding:14px}.closing button{padding:10px;font-size:10px}.price{font-size:16px}.price small{font-size:9px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-  </style>
+  
+/* NEVEREST × Liquid Glass — lightweight layer for the existing static app */
+:root{
+  --glass-surface:rgba(25,39,76,.58);
+  --glass-surface-strong:rgba(18,31,64,.78);
+  --glass-stroke:rgba(220,230,255,.19);
+  --glass-highlight:rgba(255,255,255,.24);
+  --glass-blur:18px;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(119,151,255,.19),transparent 34rem),
+    radial-gradient(ellipse at 92% 38%,rgba(93,124,206,.13),transparent 30rem),
+    #08142f;
+  background-attachment:fixed;
+}
+.top-tag,.gold-badge{
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(175,197,255,.2),transparent 48%),
+    linear-gradient(135deg,rgba(33,55,104,.82),rgba(8,20,47,.87));
+  border-color:var(--glass-stroke);
+  box-shadow:0 22px 54px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.19);
+}
+.plan,.why-card,.dashboard-demo,.modal{
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+  border-color:var(--glass-stroke);
+  box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.plan{
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(121,151,224,.045) 58%,rgba(8,20,47,.45));
+  isolation:isolate;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s,background .25s;
+}
+.plan::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  inset:0 0 auto;
+  height:46%;
+  border-radius:inherit;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),transparent 62%);
+  opacity:.72;
+}
+.plan>*{position:relative;z-index:1}
+.plan.gold{
+  background:linear-gradient(145deg,rgba(145,170,255,.2),rgba(145,170,255,.075) 48%,rgba(8,20,47,.52));
+  border-color:rgba(190,207,255,.42);
+}
+.plan.selected{
+  border-color:rgba(220,230,255,.8);
+  box-shadow:0 0 0 1px rgba(190,207,255,.18),0 20px 46px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.24);
+  transform:translateY(-3px);
+}
+.plan.gold.selected{
+  border-color:#dce6ff;
+  box-shadow:0 0 0 1px rgba(220,230,255,.24),0 20px 46px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.plan-icon{
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.gold .plan-icon{background:rgba(180,198,255,.85);color:#15254d}
+.plan-btn,.feature-link,.closing button,.modal .primary,#close-modal{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055));
+  color:#f4f7ff;
+  box-shadow:0 7px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s;
+}
+.gold .plan-btn,.closing button,.modal .primary{
+  background:linear-gradient(135deg,rgba(190,207,255,.96),rgba(111,143,224,.88));
+  border-color:rgba(232,239,255,.68);
+  color:#101d3c;
+}
+.plan-btn:hover,.feature-link:hover,.closing button:hover,.modal .primary:hover,#close-modal:hover{
+  filter:none;
+  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.42);
+  box-shadow:0 11px 26px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.27);
+}
+.plan-btn:active,.feature-link:active,.closing button:active,.modal .primary:active{
+  transform:scale(.985);
+}
+.why-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(16,30,66,.52));
+}
+.why-gold{
+  background:linear-gradient(125deg,rgba(145,170,255,.13),rgba(18,31,64,.69) 66%);
+}
+.dashboard-demo{
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(12,24,52,.78));
+}
+.dash-metrics div{
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.075);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.modal-backdrop{
+  background:rgba(3,8,22,.58);
+  -webkit-backdrop-filter:blur(13px) saturate(125%);
+  backdrop-filter:blur(13px) saturate(125%);
+}
+.modal{
+  background:linear-gradient(145deg,rgba(34,51,91,.9),rgba(11,24,53,.94));
+  border-color:rgba(220,230,255,.28);
+  box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.modal p{color:#cbd5ed}
+#close-modal{
+  width:38px;height:38px;border-radius:12px;
+}
+button:focus-visible,.feature-link:focus-visible{
+  outline:2px solid #e6edff;
+  outline-offset:3px;
+}
+@media(hover:hover){
+  .plan:hover{
+    transform:translateY(-2px);
+    border-color:rgba(220,230,255,.4);
+    box-shadow:0 22px 50px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.21);
+  }
+  .plan.selected:hover{transform:translateY(-4px)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .plan,.why-card,.dashboard-demo,.modal{background-color:#14244a}
+}
+@media(prefers-reduced-motion:reduce){
+  .plan,.plan-btn,.feature-link,.closing button,.modal .primary,#close-modal{transition:none!important}
+  .plan:hover,.plan.selected,.plan.selected:hover{transform:none}
+}
+
+</style>
 </head>
 <body>
   <main class="shell">
